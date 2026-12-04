@@ -5,7 +5,7 @@ description: Introduce primitive paper and get someone going. Use when the perso
 
 # Getting started with paper
 
-paper is one quiet sheet for docs, sheets, slides, sites, lists and forms, plus canvases and floor plans. People and agents work in it together. Everything is markdown and plain structure, so you can read what the person sees.
+paper is one quiet sheet for docs, sheets, slides, sites, lists and forms, plus canvases and floor plans. People and agents work in it together. Docs support Markdown. Sheets, slides and other kinds of paper use structured content.
 
 ## First, look around (read-only)
 

@@ -1,6 +1,6 @@
 # Installing primitive paper (for agents like Cline)
 
-primitive paper is a **hosted remote MCP server**. There is nothing to clone, build or install, and no API key to paste.
+primitive paper is a **hosted remote MCP server**. Connect from a client that supports remote MCP over streamable HTTP and OAuth dynamic client registration. Sign in through your browser.
 
 - URL: `https://paper.primitiveai.com.au/mcp`
 - Transport: streamable HTTP
@@ -22,7 +22,7 @@ primitive paper is a **hosted remote MCP server**. There is nothing to clone, bu
 }
 ```
 
-2. When the server first connects, a browser sign-in page opens. The user signs in to paper and chooses which items this connection can see and whether it can read, suggest edits, or read form answers (`paper:read`, `paper:write`, `paper:responses`).
+2. The client opens a browser to sign in. Choose the kinds of paper this connection can access and whether to let it read or edit (`paper:read`, `paper:write`). Grant access to form answers separately (`paper:responses`).
 3. Confirm it works by calling the `discover_capabilities` tool, or asking "what's in my paper?".
 
 The user needs a paper account, which they can open at https://paper.primitiveai.com.au.
@@ -30,5 +30,5 @@ The user needs a paper account, which they can open at https://paper.primitiveai
 ## How to behave once connected
 
 - Read before you write, and re-read if the page changed.
-- Edits arrive as suggestions the user approves; nothing saves without their OK.
-- Every change returns a receipt that can be undone.
+- Check the approval settings for the item. Changes that require approval remain pending until the user approves them. Automatic document edits are opt-in for each connection.
+- Keep the receipt for a saved change. Eligible changes can be undone with the user's approval.

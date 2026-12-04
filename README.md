@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="primitive paper: One sheet of paper. Endless things it can become. Your agent suggests in the margin; nothing saves until you approve." width="100%">
+  <img src="assets/cover.png" alt="primitive paper" width="600">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 Start with a blank page and watch it turn into whatever you need: a doc, a budget, a slide deck, a canvas for messy ideas, a website you can publish, an RSVP form, or the floor plan for your dream house build. Make your homepage yours, then get to work.
 
-And you're not working alone. paper is made for you and your agent to build things side by side. Everything's written in markdown, so you both see the same page. Your agent suggests ideas in the margin, nothing lands without your OK, and every change comes with a receipt you can undo.
+And you're not working alone. paper is made for you and your agent to build things side by side. Your agent can work with Markdown in docs and with structured content in sheets, slides, sites and other kinds of paper. Review changes that need your approval, and undo eligible saved changes from their receipts.
 
 Bring your own model. Sign in once. A highlighter like butter. Made by primitive ai, a boutique AI lab in Perth.
 
@@ -27,12 +27,12 @@ This plugin connects your agent to your paper, so it can find things, read them,
 
 ## How your agent behaves in paper
 
-paper's agent asks first. That's the whole idea.
+You choose what your agent can access and how it works with your paper.
 
-- **Reads only what you grant.** You choose what it can open, whether it can only read or also edit, and for how long. You can revoke it any time.
-- **Suggests, never overwrites.** Edits arrive as suggestions in the margin, and nothing saves until you approve.
+- **Reads only what you grant.** Choose which kinds of paper it can access, whether it can read or edit, and for how long. Revoke access any time.
+- **Follows your approval settings.** Changes that require approval wait for your decision. You can opt into automatic document edits for a connection.
 - **Checks before it writes.** If the page changed under it, it reads again instead of guessing.
-- **Every change has a receipt.** Done means saved, and every receipt can be undone. Even an undo asks you first.
+- **Records saved changes.** Keep the receipt for a saved change. You can undo eligible changes with your approval.
 
 Bring your own model. paper doesn't lock you into one.
 
@@ -63,34 +63,34 @@ A few things to try once you're connected:
 
 You'll need a paper account. Open one at [paper.primitiveai.com.au](https://paper.primitiveai.com.au).
 
-### Install anywhere
+### Install or connect
 
-paper is listed on the Official MCP Registry as **`au.com.primitiveai/paper`**. Listings for Cursor, Grok Build, Cline and Kimi are on the way. Until then, every client can connect with MCP.
+paper is listed on the Official MCP Registry as **`au.com.primitiveai/paper`**. You can connect from a client that supports remote MCP over streamable HTTP with Paper's OAuth sign-in. Setup and compatibility vary by client.
 
 | Your agent | How to connect |
 | --- | --- |
-| **Cursor** | Cursor Marketplace listing on the way. For now, [connect with MCP](#connect-with-mcp). |
-| **Grok Build** | Plugin listing on the way. The manifest is in `.grok-plugin/`. |
+| **Cursor** | [Connect with MCP](#connect-with-mcp). |
+| **Grok Build** | The plugin manifest is in `.grok-plugin/`. |
 | **Gemini CLI** | `gemini extensions install https://github.com/Primitivelabai/paper-plugin` |
 | **Cline** | Add the [JSON below](#connect-with-mcp) to your MCP settings. |
-| **VS Code / any MCP client** | Find `au.com.primitiveai/paper` in the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=au.com.primitiveai%2Fpaper), or [connect directly](#connect-with-mcp). |
-| **Kimi** | Plugin listing on the way. The manifest is `kimi.plugin.json`. |
+| **Compatible MCP clients** | Find `au.com.primitiveai/paper` in the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=au.com.primitiveai%2Fpaper), or [connect directly](#connect-with-mcp). |
+| **Kimi** | The plugin manifest is `kimi.plugin.json`. |
 
 Gemini CLI opens your browser to sign in. If it doesn't, run `/mcp auth paper`.
 
 ### Cursor
 
-Once the listing is up:
+To connect through the client's MCP settings:
 
-1. Install **primitive paper** from the Cursor Marketplace.
+1. Add **primitive paper** following [Connect with MCP](#connect-with-mcp).
 2. The first time your agent uses paper, Cursor opens a sign-in page. Sign in to paper and choose what this connection can see and do.
 3. That's it. No keys to paste, nothing to store in the repo.
 
-The MCP server is hosted at `https://paper.primitiveai.com.au/mcp` (streamable HTTP, OAuth with dynamic client registration). Permissions are `paper:read`, `paper:write` and `paper:responses` (form answers), and you choose which items each one covers when you connect.
+The MCP server is hosted at `https://paper.primitiveai.com.au/mcp` (streamable HTTP, OAuth with dynamic client registration). Permissions are `paper:read`, `paper:write` and `paper:responses` (form answers), and the standard sign-in grants access by kind of paper. Form answers need a separate grant.
 
 ### Connect with MCP
 
-paper is a hosted remote MCP server, so any client that speaks streamable HTTP with OAuth can connect. Add it like this, then sign in when the browser opens:
+For clients that support Paper's streamable HTTP transport and OAuth sign-in, use these settings and sign in when prompted.
 
 ```json
 {
@@ -115,7 +115,7 @@ Agents can follow [llms-install.md](llms-install.md) for step-by-step setup.
 | `kimi.plugin.json` / `locales/` | Kimi plugin manifest and Chinese locale. |
 | `server.json` | Official MCP Registry metadata. |
 | `skills/getting-started` | What paper is, what it can do, and good first things to ask. |
-| `skills/work-together` | How to change things in paper the paper way: read first, suggest, wait for your OK, keep the receipt. |
+| `skills/work-together` | Read first, follow the approval settings and keep the receipt. |
 | `assets/` | The paper logo, icons, listing cover and custom README artwork. |
 
 ## Your data

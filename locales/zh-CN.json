@@ -9,7 +9,7 @@
   ],
   "skillOverrides": {
     "getting-started": { "displayName": "快速上手", "description": "介绍 primitive paper,带你快速开始。" },
-    "work-together": { "displayName": "协作修改", "description": "按 paper 的方式修改内容,先征得你的同意。" }
+    "work-together": { "displayName": "协作修改", "description": "按当前的审批设置修改 paper 中的内容。" }
   },
   "mcpOverrides": {
     "paper": { "displayName": "primitive paper", "description": "读取并在你的 paper 工作区中创作,通过浏览器登录。" }
