@@ -1,18 +1,18 @@
 ---
 name: work-together
-description: Change things in primitive paper the paper way, asking first. Use whenever you are about to create, edit, move, rename or undo anything in paper, or when a paper tool returns awaiting_approval, version_conflict or a receipt.
+description: Change things in primitive paper using the current approval settings. Use whenever you are about to create, edit, move, rename or undo anything in paper, or when a paper tool returns awaiting_approval, version_conflict or a receipt.
 ---
 
 # Working together in paper
 
-In paper the person always has the final say. You suggest, they approve, and every change comes with a receipt that can be undone. Follow these steps every time.
+The person controls what this connection can do. Check the approval settings before editing and keep the receipt for a saved change.
 
 ## 1. Read first
 
 - `open({ kind, id })` the item and keep its `version`.
 - `discover_capabilities({ target: { kind, id }, summary: true })` tells you whether an edit will save straight away or wait for approval (`approval`: never, conditional or always).
-- For docs, approval is `always` unless the person has given this connection one-hour trust for that doc. Even then, only adding whole new blocks saves without asking.
-- For sheets, slides, forms and sites, only edits that remove or empty content ask first.
+- For docs, edits can save straight away if the person has enabled automatic edits for this connection. One-hour trust for a doc lets this connection add complete new blocks. Check capabilities for the current item before changing it.
+- Approval also depends on the action. For example, edits that remove or empty content in sheets, slides, forms and sites can require approval.
 
 ## 2. Say what you'll do
 
@@ -22,20 +22,20 @@ Before a change, tell the person in a sentence or two what you plan to change an
 
 - Call the `edit_*` tool with `expectedVersion` set to the version you read.
 - To try a change without saving, use `preview_change`. It returns the before and after and whether approval is needed.
-- Retrying with the same arguments is safe. For `create_*`, keep the `idempotencyKey` from the result and pass it back when you retry.
+- Use the same `idempotencyKey` for an intentional retry when the tool supports one. Check the previous result before resending a change.
 
 ## 4. Read the result honestly
 
 - `status: "done"` means it saved. Keep the `receiptId` and tell the person, with the item's `url`.
 - `status: "awaiting_approval"` means nothing has saved yet. Tell the person what you proposed and give them the `approveUrl`. In docs it shows as tracked suggestions on the page.
   - Check with `approval_status({ proposalId, waitSeconds: 25 })` rather than asking again and again.
-  - `approved`: make the `afterApproval` call exactly as given (usually `commit_proposal`). Approving doesn't save by itself; your call does.
+  - If approval status says `executed`, the change has already saved. If it is approved and still awaiting execution, make only the returned `afterApproval` call.
   - `declined` or `expired`: stop. Don't try again unless they ask.
 - `version_conflict` means someone changed the item since you read it. `open` it again and redo the edit on what's there now. Never retry blindly.
 
 ## 5. Undo kindly
 
-`undo({ kind, id, receiptId })` reverses this connection's latest change to an item. Every undo waits for the person's approval, and paper tells them exactly what it will put back.
+Use `undo({ kind, id, receiptId })` for the latest eligible change this connection made to an item. Undo needs the person's approval.
 
 ## Never
 

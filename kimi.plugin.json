@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "primitive paper",
     "shortDescription": "Docs with your agent",
-    "longDescription": "One sheet of paper that becomes docs, slides, canvases, sites, forms and floor plans, made for you and your agent to build side by side. Everything's markdown, nothing lands without your OK, and every change can be undone. Made by primitive ai, a boutique AI lab in Perth.",
+    "longDescription": "One sheet of paper that becomes docs, slides, canvases, sites, forms and floor plans, made for you and your agent to build side by side. Choose what your agent can access and review changes that need your approval. Made by primitive ai, a boutique AI lab in Perth.",
     "developerName": "primitive ai",
     "websiteURL": "https://primitivepaper.com",
     "tryPrompts": [
@@ -24,7 +24,7 @@
     "locales": "./locales/",
     "skillOverrides": {
       "getting-started": { "displayName": "Getting started", "description": "Introduces primitive paper and gets you going." },
-      "work-together": { "displayName": "Work together", "description": "Changes things in paper the paper way, asking first." }
+      "work-together": { "displayName": "Work together", "description": "Changes things in paper using the current approval settings." }
     },
     "mcpOverrides": {
       "paper": { "displayName": "primitive paper", "description": "Read and build in your paper workspace. Sign in through your browser." }

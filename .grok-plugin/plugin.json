@@ -2,7 +2,7 @@
   "name": "primitive-paper",
   "displayName": "primitive paper",
   "version": "0.1.0",
-  "description": "One sheet of paper that becomes docs, slides, canvases, sites, forms and floor plans, made for you and your agent to build side by side. Everything's markdown, nothing lands without your OK, and every change can be undone.",
+  "description": "One sheet of paper that becomes docs, slides, canvases, sites, forms and floor plans, made for you and your agent to build side by side. Choose what your agent can access and review changes that need your approval.",
   "author": {
     "name": "primitive ai",
     "email": "hello@primitiveai.com.au"
