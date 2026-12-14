@@ -140,3 +140,7 @@ The plugin files in this repository are licensed under [Apache 2.0](LICENSE). pa
   Made by <a href="https://primitiveai.com.au">primitive ai</a> in Perth.<br>
   For people who love what tech brings and still keep a notepad.
 </p>
+
+---
+
+<p align="center"><a href="https://github.com/Primitivelabai">primitive ai labs</a> · <a href="https://primitiveai.com.au/showcase">Project showcase</a> · <a href="https://primitiveai.com.au/science">Science</a></p>
