@@ -9,7 +9,7 @@ paper is one quiet sheet for docs, sheets, slides, sites, lists and forms, plus 
 
 ## First, look around (read-only)
 
-1. `discover_capabilities({ summary: true })` shows what this connection may do, per kind, and which actions ask the person first. If a tool is missing, the person didn't grant it. Say so; don't work around it.
+1. `discover_capabilities()` shows what this connection may do, per kind, and which actions ask the person first. Every tool is listed whatever the person granted, so a tool you can see may still answer `forbidden`. If it does, say what's missing; don't work around it.
 2. `browse({ limit: 10 })` lists recently changed items. `find({ query })` searches titles everywhere and the full text of docs.
 3. `current_item()` returns what the person has open, if they've allowed it. Use it when they say "this".
 4. `get_skill({ topic: "navigation" })` is paper's own guide. Other topics: writing, sheets, slides, design, sites, forms, canvas-board, plan, review, execution.
