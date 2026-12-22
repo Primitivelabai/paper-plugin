@@ -4,6 +4,8 @@
 
 - The guides match paper's tool list: every connection lists every tool with its full input, and anything not granted answers `forbidden`.
 - `discover_capabilities` no longer takes `summary`, and the guides no longer mention `preview_change`.
+- Adds the Claude plugin manifest, and how to connect from Claude and Claude Code.
+- The help, privacy and terms links open the right page. They used to land on paper's sign-in.
 
 ## 0.1.0
 

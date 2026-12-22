@@ -69,6 +69,8 @@ paper is listed on the Official MCP Registry as **`au.com.primitiveai/paper`**. 
 
 | Your agent | How to connect |
 | --- | --- |
+| **Claude (desktop or web)** | Settings → Connectors → Add custom connector, then paste `https://paper.primitiveai.com.au/mcp`. |
+| **Claude Code** | `claude mcp add --transport http --scope user paper https://paper.primitiveai.com.au/mcp` |
 | **Cursor** | [Connect with MCP](#connect-with-mcp). |
 | **Grok Build** | The plugin manifest is in `.grok-plugin/`. |
 | **Gemini CLI** | `gemini extensions install https://github.com/Primitivelabai/paper-plugin` |
@@ -110,7 +112,7 @@ Agents can follow [llms-install.md](llms-install.md) for step-by-step setup.
 | Part | What it does |
 | --- | --- |
 | `mcp.json` / `.mcp.json` | Connect to paper's hosted MCP server. |
-| `.cursor-plugin/` / `.grok-plugin/` | Plugin manifests for Cursor and Grok Build. |
+| `.claude-plugin/` / `.cursor-plugin/` / `.grok-plugin/` | Plugin manifests for Claude, Cursor and Grok Build. |
 | `gemini-extension.json` / `GEMINI.md` | Gemini CLI extension and agent context. |
 | `kimi.plugin.json` / `locales/` | Kimi plugin manifest and Chinese locale. |
 | `server.json` | Official MCP Registry metadata. |
@@ -120,18 +122,19 @@ Agents can follow [llms-install.md](llms-install.md) for step-by-step setup.
 
 ## Your data
 
-Your account and papers are stored by the hosted paper service. Outside mail, calendar connections and your own AI keys stay on your device. Read the details in the [privacy policy](https://paper.primitiveai.com.au/privacy) and the [terms](https://paper.primitiveai.com.au/terms).
+Your account and papers are stored by the hosted paper service. Outside mail, calendar connections and your own AI keys stay on your device. Read the details in the [privacy policy](https://paper.primitiveai.com.au/privacy.html) and the [terms](https://paper.primitiveai.com.au/terms.html).
+
+This plugin runs no code on your computer. It adds two written guides and one connection, to paper's hosted server at `https://paper.primitiveai.com.au/mcp`. When your agent uses a paper tool, what it asks for and what it writes go to that server, and paper's answer goes back to the AI app you chose. Nothing connects until you sign in and choose the access.
 
 ## Help
 
-- Support: [paper.primitiveai.com.au/support](https://paper.primitiveai.com.au/support)
-- Contact: [paper.primitiveai.com.au/contact](https://paper.primitiveai.com.au/contact)
+- Connecting, access and disconnecting: [primitivepaper.com/connect](https://primitivepaper.com/connect)
 - Website: [primitivepaper.com](https://primitivepaper.com)
 - Email: [hello@primitiveai.com.au](mailto:hello@primitiveai.com.au)
 
 ## Licence
 
-The plugin files in this repository are licensed under [Apache 2.0](LICENSE). paper itself is a hosted service covered by its [terms](https://paper.primitiveai.com.au/terms).
+The plugin files in this repository are licensed under [Apache 2.0](LICENSE). paper itself is a hosted service covered by its [terms](https://paper.primitiveai.com.au/terms.html).
 
 ---
 
